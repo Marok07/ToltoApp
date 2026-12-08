@@ -41,3 +41,17 @@ string mind150 = toltok.All(x => x.ArFtKWh > 150) ? "Igen" : "Nem";
 Console.WriteLine($"Minden töltő ára 150 Ft/kWh feletti: {mind150}");
 string szolnok = toltok.Any(x => x.Varos == "Szolnok") ? "Igen" : "Nem";
 Console.WriteLine($"Szerepel Szolnok a városok között: {szolnok}");
+
+Console.WriteLine("\nVárosonkénti összesítés:");
+var varosok = toltok.GroupBy(x => x.Varos);
+foreach(var varos in varosok)
+{
+    Console.WriteLine($"{varos.Key}: {varos.Count()} db állomás | Összes napi töltés: {varos.Sum(x=> x.NapiToltesDb)} db");
+}
+var uzemelok = toltok.Where(x => x.Uzemel == true);
+var formazott = uzemelok.Select(x =>
+    $"{x.Azonosito}|{x.Varos}|{x.Tipus}|{x.TeljesitmenyKW}|{x.ArFtKWh}");
+File.WriteAllLines("uzemelo_toltok.txt", formazott);
+
+Console.WriteLine("Az uzemelo_toltok.txt fájl sikeresen elkészült.");
+
