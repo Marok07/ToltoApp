@@ -25,3 +25,11 @@ Console.WriteLine($"Összes napi töltés a hálózatban: {toltok.Sum(x => x.Nap
 Console.WriteLine($"Átlagos töltési ár: {Math.Round(toltok.Average(x => x.ArFtKWh),1)} Ft/kWh");
 Console.WriteLine($"Legnagyobb teljesítmény: {toltok.Max(x => x.TeljesitmenyKW)} kW");
 Console.WriteLine($"Legkisebb teljesítmény: {toltok.Min(x => x.TeljesitmenyKW)} kW");
+
+Console.WriteLine("\n4. Elemkeresés és szélsőértékek:");
+var legdragabb = toltok.MaxBy(x => x.ArFtKWh);
+Console.WriteLine($"Legdrágább töltő: {legdragabb.Azonosito} - {legdragabb.Varos} ({legdragabb.ArFtKWh} Ft/kWh)");
+var legkevesebb = toltok.MinBy(x => x.NapiToltesDb);
+Console.WriteLine($"Legkevesebb napi töltés: {legkevesebb.Azonosito} - {legkevesebb.Varos} ({legkevesebb.NapiToltesDb} db)");
+var ch107 = toltok.FirstOrDefault(x => x.Azonosito == "CH-107");
+Console.WriteLine($"CH-107 azonosítójú töltő: {ch107.Azonosito} - {ch107.Varos} ({ch107.NapiToltesDb} db)");
