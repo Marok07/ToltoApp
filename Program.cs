@@ -13,3 +13,9 @@ Console.WriteLine($"Üzemelő, legalább 150 kW-os töltők: {toltok.Count(x => 
 var types = toltok.Select(x => x.Tipus).Distinct();
 Console.WriteLine($"Előforduló töltőtípusok: {string.Join(", ", types)}");
 
+Console.WriteLine("\n2. Top 3 legtöbbet használt töltőállomás:");
+var top3 = toltok.OrderByDescending(x => x.NapiToltesDb).Take(3);
+foreach(var tolto in top3)
+{
+    Console.WriteLine(tolto);
+}
