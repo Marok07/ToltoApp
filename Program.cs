@@ -33,3 +33,11 @@ var legkevesebb = toltok.MinBy(x => x.NapiToltesDb);
 Console.WriteLine($"Legkevesebb napi töltés: {legkevesebb.Azonosito} - {legkevesebb.Varos} ({legkevesebb.NapiToltesDb} db)");
 var ch107 = toltok.FirstOrDefault(x => x.Azonosito == "CH-107");
 Console.WriteLine($"CH-107 azonosítójú töltő: {ch107.Azonosito} - {ch107.Varos} ({ch107.NapiToltesDb} db)");
+
+Console.WriteLine("\n5. Logikai vizsgálatok:");
+string van350 = toltok.Any(x => x.TeljesitmenyKW == 350) ? "Igen" : "Nem";
+Console.WriteLine($"Van 350 kW-os töltőállomés: {van350}");
+string mind150 = toltok.All(x => x.ArFtKWh > 150) ? "Igen" : "Nem";
+Console.WriteLine($"Minden töltő ára 150 Ft/kWh feletti: {mind150}");
+string szolnok = toltok.Any(x => x.Varos == "Szolnok") ? "Igen" : "Nem";
+Console.WriteLine($"Szerepel Szolnok a városok között: {szolnok}");
