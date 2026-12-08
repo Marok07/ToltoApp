@@ -19,3 +19,9 @@ foreach(var tolto in top3)
 {
     Console.WriteLine(tolto);
 }
+
+Console.WriteLine("\n3. Aggregációs statisztikák");
+Console.WriteLine($"Összes napi töltés a hálózatban: {toltok.Sum(x => x.NapiToltesDb)} db");
+Console.WriteLine($"Átlagos töltési ár: {Math.Round(toltok.Average(x => x.ArFtKWh),1)} Ft/kWh");
+Console.WriteLine($"Legnagyobb teljesítmény: {toltok.Max(x => x.TeljesitmenyKW)} kW");
+Console.WriteLine($"Legkisebb teljesítmény: {toltok.Min(x => x.TeljesitmenyKW)} kW");
